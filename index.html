@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatMath | Educational LLM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ── LEFT SIDEBAR ── -->
+    <aside id="sidebar">
+        <div class="sidebar-top">
+            <button class="logo-circle" id="logoBtn" aria-label="Open sidebar">
+                <span class="logo-text">CM</span>
+                <i class="ph ph-sidebar-simple logo-hover-icon" aria-hidden="true"></i>
+            </button>
+            <span class="brand-name">ChatMath</span>
+            <button id="collapseBtn" class="icon-btn" style="margin-left:auto" title="Close sidebar" aria-label="Close sidebar">
+                <i class="ph ph-sidebar-simple" style="font-size:18px" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-nav">
+            <button class="nav-item" id="newSessionBtn">
+                <span class="nav-icon"><i class="ph ph-pencil-simple-line" aria-hidden="true"></i></span>
+                <span class="nav-label">New session</span>
+            </button>
+        </div>
+
+        <div class="session-section">
+            <div class="section-label">Recent</div>
+            <div class="session-list" id="sessionList">
+            </div>
+        </div>
+
+        <div class="user-row">
+            <div class="user-avatar" aria-hidden="true">AJ</div>
+            <div class="user-info">
+                <div class="user-name">Aran Joshua</div>
+                <div class="user-role">Teacher</div>
+            </div>
+            <button class="icon-btn" id="logoutBtn" title="Log out" aria-label="Log out" style="margin-left:auto">
+                <i class="ph ph-sign-out" style="font-size:16px" aria-hidden="true"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ── CENTER STAGE ── -->
+    <main id="centerStage">
+        <div class="toolbar">
+            <div id="exportWrap">
+                <button class="tool-btn" id="exportBtn">
+                    <i class="ph ph-download-simple" style="font-size:15px" aria-hidden="true"></i>
+                    <span id="exportLabel">Export</span>
+                    <i class="ph ph-caret-down" id="exportCaret" style="font-size:11px; margin-left:2px" aria-hidden="true"></i>
+                </button>
+                <div id="exportDropdown" role="menu" aria-label="Export options">
+                    <button class="export-option" id="exportCurrent" role="menuitem">
+                        <i class="ph ph-file-video" aria-hidden="true"></i>
+                        <!-- Label is set dynamically by updateExportDropdown() -->
+                        <span id="exportCurrentLabel">Download</span>
+                    </button>
+                    <button class="export-option" id="exportAll" role="menuitem" style="display:none">
+                        <i class="ph ph-download" aria-hidden="true"></i>
+                        <span>Download all</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="canvasWrap">
+            <!-- Video player + custom controls -->
+            <div id="videoWrap">
+                <video id="visualVideo" preload="auto" aria-label="Math visualization"></video>
+
+                <div id="videoControls">
+                    <button id="vcPlayPause" title="Play/Pause" aria-label="Play or pause">
+                        <i id="vcPlayIcon" class="ph-fill ph-play" aria-hidden="true"></i>
+                    </button>
+                    <span id="vcTime" aria-live="off">0:00 / 0:00</span>
+                    <div id="vcScrubTrack" role="presentation">
+                        <div id="vcScrubFill"></div>
+                        <input id="vcScrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+                    </div>
+                    <button id="vcFullscreen" title="Fullscreen" aria-label="Toggle fullscreen">
+                        <i id="vcFsIcon" class="ph ph-arrows-out" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Blank placeholder -->
+            <div id="blankState">
+                <div class="blank-title">
+                    <div class="blank-icon"><i class="ph ph-chart-line" aria-hidden="true"></i></div>
+                    Ready to bring math to life?
+                </div>
+            </div>
+
+            <!-- Loading overlay -->
+            <div id="loadingOverlay" role="status" aria-label="Rendering visualization">
+                <div class="loading-inner">
+                    <div class="spinner"></div>
+                    <div class="loading-label">
+                        <span class="loading-title">Rendering visualization</span>
+                        <div class="loading-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unified bottom bar -->
+        <div id="bottomBar">
+            <div id="titleView">
+                <div class="title-pip" aria-hidden="true"></div>
+                <span id="visualTitle">New Session</span>
+            </div>
+            <div id="seriesNav" role="navigation" aria-label="Visualization steps">
+                <button id="navPrev" title="Previous visualization" aria-label="Previous visualization">
+                    <i class="ph ph-caret-left" aria-hidden="true"></i>
+                </button>
+                <span id="navLabel" aria-live="polite"></span>
+                <button id="navNext" title="Next visualization" aria-label="Next visualization">
+                    <i class="ph ph-caret-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" role="status" aria-live="polite">
+            <i class="ph-fill ph-check-circle toast-icon" aria-hidden="true"></i>
+            <span>Export saved successfully</span>
+        </div>
+    </main>
+
+    <!-- ── RIGHT PANEL ── -->
+    <aside id="rightPanel">
+        <div id="chatContainer" role="log" aria-live="polite" aria-label="Chat messages">
+            <div class="bubble-ai fade-in">
+                Hello! Ask me a math question and I'll generate a visual explanation for you.
+            </div>
+        </div>
+
+        <div class="input-wrap">
+            <div id="inputBar">
+                <textarea id="chatInput" rows="1" placeholder="Ask ChatMath..." aria-label="Ask a math question"></textarea>
+                <button class="send-btn" id="sendBtn" title="Send" aria-label="Send message">
+                    <i class="ph-fill ph-paper-plane-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ── LOGOUT MODAL ── -->
+    <div id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+        <div id="logoutBackdrop"></div>
+        <div id="logoutCard">
+            <div class="modal-icon">
+                <i class="ph ph-sign-out" aria-hidden="true"></i>
+            </div>
+            <div class="modal-title" id="logoutModalTitle">Log out of ChatMath?</div>
+            <div class="modal-body">Your session and conversation history will be cleared. You'll need to sign in again to continue.</div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="logoutCancel">Cancel</button>
+                <button class="modal-btn modal-btn-confirm" id="logoutConfirm">Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

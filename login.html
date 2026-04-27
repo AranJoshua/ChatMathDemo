@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatMath | Sign In</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --bg-body:        #131e2e;
+            --bg-panel:       #1c2b42;
+            --bg-canvas:      #0f1923;
+            --bg-input:       #243450;
+            --bg-hover:       rgba(255, 255, 255, 0.08);
+            --border-subtle:  rgba(255, 255, 255, 0.1);
+            --border-panel:   rgba(255, 255, 255, 0.14);
+            --text-primary:   #f1f5f9;
+            --text-secondary: #c4d0e0;
+            --text-body:      #b0c4d8;
+            --text-muted:     #7a90a8;
+            --text-dim:       #4a6080;
+            --accent:         #3b82f6;
+            --accent-light:   #60a5fa;
+            --accent-text:    #93c5fd;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-canvas);
+            color: var(--text-secondary);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-grid {
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: fixed; border-radius: 50%;
+            filter: blur(80px); pointer-events: none;
+            animation: orb-drift 12s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, rgba(59,130,246,0.11) 0%, transparent 70%);
+            top: -120px; left: -120px;
+        }
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%);
+            bottom: -80px; right: -60px;
+            animation-delay: -6s;
+        }
+        @keyframes orb-drift {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(24px, 18px) scale(1.04); }
+        }
+
+        .page-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            padding: 32px 24px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 860px;
+        }
+
+        /* ── BRAND PANEL ── */
+        .brand-panel {
+            flex: 1;
+            padding: 40px 48px 40px 24px;
+            animation: fade-up 0.5s ease-out both;
+        }
+
+        .logo-lockup {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 36px;
+        }
+        .logo-circle {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 700; font-size: 14px; letter-spacing: -0.5px;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px rgba(59,130,246,0.35);
+        }
+        .brand-name {
+            font-size: 20px; font-weight: 700;
+            color: var(--text-primary); letter-spacing: -0.02em;
+        }
+
+        .brand-heading {
+            font-size: 34px; font-weight: 700;
+            color: var(--text-primary); letter-spacing: -0.03em;
+            line-height: 1.2; margin: 0 0 14px;
+        }
+        .brand-heading span { color: var(--accent-light); }
+
+        .brand-sub {
+            font-size: 13.5px; color: var(--text-muted);
+            line-height: 1.7; max-width: 300px; margin: 0 0 36px;
+        }
+
+        .feature-list { display: flex; flex-direction: column; gap: 11px; }
+        .feature-item {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 13px; color: var(--text-body);
+        }
+        .feature-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent); flex-shrink: 0;
+            box-shadow: 0 0 6px rgba(59,130,246,0.5);
+        }
+
+        .panel-divider {
+            width: 1px; height: 320px; flex-shrink: 0; align-self: center;
+            background: linear-gradient(to bottom, transparent, var(--border-panel) 30%, var(--border-panel) 70%, transparent);
+        }
+
+        /* ── FORM CARD ── */
+        .form-card {
+            flex: 0 0 330px;
+            padding: 34px 32px 30px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-panel);
+            border-radius: 20px;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+            margin-left: 40px;
+            animation: fade-up 0.5s 0.1s ease-out both;
+        }
+
+        .form-title {
+            font-size: 19px; font-weight: 700;
+            color: var(--text-primary); letter-spacing: -0.02em;
+            margin: 0 0 4px;
+        }
+        .form-subtitle {
+            font-size: 13px; color: var(--text-muted);
+            margin: 0 0 26px;
+        }
+
+        .field-group { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label {
+            font-size: 12px; font-weight: 600;
+            color: var(--text-body); letter-spacing: 0.02em;
+        }
+
+        .input-wrap { position: relative; display: flex; align-items: center; }
+
+        .input-icon {
+            position: absolute; left: 12px;
+            color: var(--text-dim); font-size: 16px;
+            pointer-events: none; transition: color 0.15s;
+        }
+
+        .field-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-panel);
+            border-radius: 10px;
+            padding: 10px 12px 10px 38px;
+            font-size: 13.5px; font-family: inherit;
+            color: var(--text-primary); outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .field-input::placeholder { color: var(--text-dim); }
+        .field-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+        .input-wrap:has(.field-input:focus) .input-icon { color: var(--accent-light); }
+        .field-input.error { border-color: #ef4444 !important; box-shadow: none !important; }
+
+        .pw-input { padding-right: 38px; }
+        .pw-toggle {
+            position: absolute; right: 10px;
+            color: var(--text-dim); font-size: 16px;
+            cursor: pointer; background: none; border: none;
+            padding: 4px; display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; transition: color 0.15s, background 0.15s;
+        }
+        .pw-toggle:hover { color: var(--text-body); background: var(--bg-hover); }
+
+        .field-error {
+            font-size: 11.5px; color: #f87171;
+            display: none; margin-top: 2px;
+        }
+        .field-error.show { display: block; }
+
+        .auth-error {
+            font-size: 12.5px; color: #f87171;
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.2);
+            border-radius: 8px; padding: 8px 12px;
+            margin-bottom: 16px; display: none;
+        }
+        .auth-error.show { display: block; }
+
+        .btn-primary {
+            width: 100%; padding: 11px;
+            border-radius: 10px; background: var(--accent);
+            color: #fff; font-size: 14px; font-weight: 600;
+            font-family: inherit; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+            box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #2563eb;
+            box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+        }
+        .btn-primary:active:not(:disabled) { transform: scale(0.985); }
+        .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spin { animation: spin 0.7s linear infinite; display: inline-block; }
+
+        @media (max-width: 680px) {
+            .brand-panel, .panel-divider { display: none; }
+            .form-card { margin-left: 0; flex: 0 0 auto; width: 100%; max-width: 380px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="page-wrap">
+
+        <!-- ── BRAND PANEL ── -->
+        <div class="brand-panel">
+            <div class="logo-lockup">
+                <div class="logo-circle">CM</div>
+                <span class="brand-name">ChatMath</span>
+            </div>
+
+            <h1 class="brand-heading">
+                Math visualizations,<br>
+                <span>on demand.</span>
+            </h1>
+
+            <p class="brand-sub">
+                Submit a math query in plain language and receive an animated visualization designed to support Junior High School instruction.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-dot"></div>
+                    Natural language query input
+                </div>
+                <div class="feature-item">
+                    <div class="feature-dot"></div>
+                    Animated mathematical visualizations
+                </div>
+                <div class="feature-item">
+                    <div class="feature-dot"></div>
+                    Session history &amp; export
+                </div>
+                <div class="feature-item">
+                    <div class="feature-dot"></div>
+                    Built for JHS math teachers
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <!-- ── FORM CARD ── -->
+        <div class="form-card">
+            <h2 class="form-title">Teacher sign in</h2>
+            <p class="form-subtitle">Use the credentials provided to you</p>
+
+            <div class="field-group">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <div class="input-wrap">
+                        <input
+                            id="username"
+                            class="field-input"
+                            type="text"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                        >
+                        <i class="ph ph-user input-icon"></i>
+                    </div>
+                    <span class="field-error" id="usernameErr">Please enter your username.</span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input
+                            id="password"
+                            class="field-input pw-input"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                        >
+                        <i class="ph ph-lock input-icon"></i>
+                        <button class="pw-toggle" id="pwToggle" type="button" title="Show / hide password">
+                            <i class="ph ph-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                    <span class="field-error" id="passwordErr">Please enter your password.</span>
+                </div>
+            </div>
+
+            <div class="auth-error" id="authErr">Incorrect username or password.</div>
+
+            <button class="btn-primary" id="signInBtn" type="button">
+                <i class="ph-fill ph-sign-in"></i>
+                Sign in
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // ── PASSWORD TOGGLE ──
+        const pwToggle = document.getElementById('pwToggle');
+        const pwInput  = document.getElementById('password');
+        const eyeIcon  = document.getElementById('eyeIcon');
+
+        pwToggle.addEventListener('click', () => {
+            const hidden = pwInput.type === 'password';
+            pwInput.type = hidden ? 'text' : 'password';
+            eyeIcon.className = hidden ? 'ph ph-eye-slash' : 'ph ph-eye';
+        });
+
+        // ── CREDENTIALS ──
+        // Replace with actual teacher credentials or swap for a backend call
+        const CREDENTIALS = [
+            { username: 'Aran', password: 'A1///2' },
+        ];
+
+        const signInBtn     = document.getElementById('signInBtn');
+        const usernameInput = document.getElementById('username');
+        const usernameErr   = document.getElementById('usernameErr');
+        const passwordErr   = document.getElementById('passwordErr');
+        const authErr       = document.getElementById('authErr');
+
+        function clearErrors() {
+            usernameInput.classList.remove('error');
+            pwInput.classList.remove('error');
+            usernameErr.classList.remove('show');
+            passwordErr.classList.remove('show');
+            authErr.classList.remove('show');
+        }
+
+        function handleSignIn() {
+            clearErrors();
+
+            const username = usernameInput.value.trim();
+            const password = pwInput.value;
+            let valid = true;
+
+            if (!username) {
+                usernameInput.classList.add('error');
+                usernameErr.classList.add('show');
+                valid = false;
+            }
+            if (!password) {
+                pwInput.classList.add('error');
+                passwordErr.classList.add('show');
+                valid = false;
+            }
+            if (!valid) return;
+
+            signInBtn.disabled = true;
+            signInBtn.innerHTML = '<i class="ph ph-circle-notch spin"></i> Signing in...';
+
+            setTimeout(() => {
+                const match = CREDENTIALS.find(
+                    c => c.username === username && c.password === password
+                );
+
+                if (match) {
+                    signInBtn.innerHTML = '<i class="ph-fill ph-check-circle"></i> Signed in!';
+                    window.location.href = 'index.html';
+                } else {
+                    signInBtn.disabled = false;
+                    signInBtn.innerHTML = '<i class="ph-fill ph-sign-in"></i> Sign in';
+                    usernameInput.classList.add('error');
+                    pwInput.classList.add('error');
+                    authErr.classList.add('show');
+                }
+            }, 900);
+        }
+
+        signInBtn.addEventListener('click', handleSignIn);
+        [usernameInput, pwInput].forEach(el =>
+            el.addEventListener('keydown', e => { if (e.key === 'Enter') handleSignIn(); })
+        );
+    </script>
+</body>
+</html>
